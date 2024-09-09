@@ -9,14 +9,18 @@ import (
 )
 
 func main() {
-	temp, err := os.ReadFile("data.txt")
+	name:=os.Args[1]
+	temp, err := os.ReadFile(name)
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
-	strdata := strings.Split(string(temp), " ")
+	strdata := strings.Split(string(temp), "\n")
 	var data []float64
 	for _, x := range strdata {
+		if x==""{
+			continue
+		}
 		y, err := strconv.ParseFloat(x, 64)
 		if err != nil {
 			fmt.Println(err)
@@ -29,8 +33,8 @@ func main() {
 	median := math.Round(Median(data))
 	variance := math.Round(Variance(data))
 	sd := math.Round(Sd(data))
-	fmt.Printf("Average: %g \n", avg)
-	fmt.Printf("Median: %g \n", median)
-	fmt.Printf("Variance: %g \n", variance)
-	fmt.Printf("Standard Deviation: %g \n", sd)
+	fmt.Printf("Average: %d \n", int(avg))
+	fmt.Printf("Median: %d \n", int(median))
+	fmt.Printf("Variance: %d \n", int(variance))
+	fmt.Printf("Standard Deviation: %d \n", int(sd))
 }
