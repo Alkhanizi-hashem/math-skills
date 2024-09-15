@@ -1,10 +1,12 @@
 package main
 
-import ("sort"
-"math"
+import (
+	"math"
+	"sort"
 )
 
 func Avg(numb []float64) float64 {
+
 	if len(numb) == 0 {
 		return 0
 	}
@@ -32,15 +34,15 @@ func Variance(numb []float64) float64 {
 	if len(numb) == 0 {
 		return 0
 	}
-avg:=Avg(numb)
-sum:=0.0
-for _,x:=range numb{
-	diff:=x-avg
-	sum+=diff*diff
-}
-return sum/float64(len(numb))
+	avg := Avg(numb)
+	sum := 0.0
+	for _, x := range numb {
+		diff := x - avg
+		sum += diff * diff
+	}
+	return sum / float64(len(numb))
 }
 
-func Sd(numb [] float64)float64{
+func Sd(numb []float64) float64 {
 	return math.Sqrt(Variance(numb))
 }

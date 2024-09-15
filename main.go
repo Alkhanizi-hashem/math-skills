@@ -9,8 +9,7 @@ import (
 )
 
 func main() {
-	name:=os.Args[1]
-	temp, err := os.ReadFile(name)
+	temp, err := os.ReadFile("stat-bin/data.txt")
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -18,7 +17,7 @@ func main() {
 	strdata := strings.Split(string(temp), "\n")
 	var data []float64
 	for _, x := range strdata {
-		if x==""{
+		if x == "" {
 			continue
 		}
 		y, err := strconv.ParseFloat(x, 64)
@@ -36,5 +35,5 @@ func main() {
 	fmt.Printf("Average: %d \n", int(avg))
 	fmt.Printf("Median: %d \n", int(median))
 	fmt.Printf("Variance: %d \n", int(variance))
-	fmt.Printf("Standard Deviation: %d \n", int(sd))
+	fmt.Printf("Standard Deviation: %d ", int(sd))
 }
